@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donativos - Associação Musical BFI | Banda Filarmónica Irivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a6c;
+            --secondary: #c9a347;
+            --accent: #8b1a1a;
+            --light: #f9f9f9;
+            --dark: #2c2c2c;
+            --text: #444444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(26, 58, 108, 0.85), rgba(26, 58, 108, 0.9)), url('https://scontent.fopo5-2.fna.fbcdn.net/v/t39.30808-6/573372806_122103029385081313_5920052335570416093_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=iERAA-ia2I8Q7kNvwGuaJW0&_nc_oc=AdmZ-Mh_GJkJyn_sQKfo8e1ezD0M9ADnmtDN0ntbDcT5QFAgyxo1al02-j0YS7CfR7r62CoLLzBI3cZ3_3Rza3J8&_nc_zt=23&_nc_ht=scontent.fopo5-2.fna&_nc_gid=auXRGuq0U9VgiwmioB7G1g&oh=00_AfjL863OkYCDpTTAP6EEy8W7R7ilnGXwS_YjIFS9-Z9vZw&oe=691527F1');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #b8943a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #152a4d;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text);
+        }
+        
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .causes {
+            background-color: #f5f7fa;
+        }
+        
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .cause-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .cause-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .cause-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .cause-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .cause-card:hover .cause-image img {
+            transform: scale(1.1);
+        }
+        
+        .cause-content {
+            padding: 25px;
+        }
+        
+        .cause-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .donate {
+            background-color: white;
+            text-align: center;
+        }
+        
+        .donate-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .donate-option {
+            background-color: #f5f7fa;
+            padding: 25px;
+            border-radius: 10px;
+            width: 200px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .donate-option:hover, .donate-option.active {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .donate-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .donate-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #f5f7fa;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .custom-amount {
+            display: flex;
+        }
+        
+        .custom-amount input {
+            flex: 1;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        
+        .currency {
+            background-color: #e9ecef;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-left: none;
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .impact {
+            background-color: #f5f7fa;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .impact-item {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .impact-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .music-icon {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .donate-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .donate-option {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '693199297175359');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none" 
+        src="https://www.facebook.com/tr?id=693199297175359&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">BFI <i class="fas fa-music music-icon"></i> Irivo</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Sobre Nós</a></li>
+                    <li><a href="#causes">A Nossa Missão</a></li>
+                    <li><a href="#donate">Donativos</a></li>
+                    <li><a href="#impact">Impacto</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Associação Musical BFI</h1>
+            <h2>Banda Filarmónica de Irivo</h2>
+            <p>🎶 Pela música, criamos laços, partilhamos saberes e formamos pessoas. Com a Banda Filarmónica e a Escola de Música de Irivo, transformamos vidas através da arte. 🎵</p>
+            <a href="#donate" class="btn btn-primary">Apoie a Nossa Missão</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre a Nossa Associação</h2>
+                <p>Conheça a nossa história e o trabalho que desenvolvemos na comunidade de Irivo e além.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fundada em 2025, a Associação Musical BFI - Banda Filarmónica de Irivo tem como objetivo principal levar a música a todos, independentemente da sua condição económica, idade ou tom de pele, promovendo sempre a inclusão da comunidade.</p>
+                    <p>Através da nossa Banda Filarmónica e Escola de Música, oferecemos formação musical de qualidade, promovemos a cultura e criamos oportunidades para que todos possam descobrir e desenvolver os seus talentos musicais.</p>
+                    <p>Acreditamos que a música é uma linguagem universal que une pessoas, constrói pontes e transforma vidas. Cada nota que tocamos é um passo em direção a uma comunidade mais unida e culturalmente rica.</p>
+                    <a href="#donate" class="btn" style="margin-top: 20px;">Apoie a Nossa Causa</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://scontent.fopo5-2.fna.fbcdn.net/v/t39.30808-6/571239310_122102096103081313_5778076615567992985_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=8tT6bBpGGtEQ7kNvwF1kPUY&_nc_oc=AdmsD67c_mUiJ2dZq1uDnUta0xoKJOIKrH1XNuG9xDaGKj5_ZFm-CgJ86jklYrnLvWvv_TELyfr-RchqN_IAYSTP&_nc_zt=23&_nc_ht=scontent.fopo5-2.fna&_nc_gid=Pt_E-e-r1ZllsyYpGkpUrg&oh=00_AfgMjDCAzYTndaf95vKeyLQu6-_PM5JL0QcXufZbY6tO8g&oe=69152E43" alt="Banda Filarmónica de Irivo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="causes" class="causes">
+        <div class="container">
+            <div class="section-title">
+                <h2>A Nossa Missão</h2>
+                <p>Conheça os pilares fundamentais do nosso trabalho na comunidade.</p>
+            </div>
+            <div class="causes-grid">
+                <div class="cause-card">
+                    <div class="cause-image">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Educação Musical">
+                    </div>
+                    <div class="cause-content">
+                        <h3><i class="fas fa-graduation-cap music-icon"></i> Educação Musical</h3>
+                        <p>Oferecemos formação musical acessível a todos, independentemente da sua condição económica, promovendo o desenvolvimento artístico e pessoal.</p>
+                    </div>
+                </div>
+                <div class="cause-card">
+                    <div class="cause-image">
+                        <img src="https://images.unsplash.com/photo-1525208963668-b5b0e27ef10f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Inclusão Social">
+                    </div>
+                    <div class="cause-content">
+                        <h3><i class="fas fa-users music-icon"></i> Inclusão Social</h3>
+                        <p>Promovemos a integração de todos os membros da comunidade através da música, valorizando a diversidade e criando oportunidades iguais.</p>
+                    </div>
+                </div>
+                <div class="cause-card">
+                    <div class="cause-image">
+                        <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Cultura Comunitária">
+                    </div>
+                    <div class="cause-content">
+                        <h3><i class="fas fa-theater-masks music-icon"></i> Cultura Comunitária</h3>
+                        <p>Enriquecemos a vida cultural da nossa comunidade através de concertos, eventos e apresentações da nossa banda filarmónica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="donate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Faça um Donativo</h2>
+                <p>O seu apoio é fundamental para continuarmos o nosso trabalho. Valorizamos qualquer contribuição, seja qual for o valor.</p>
+            </div>
+            
+            <div class="donate-options">
+                <div class="donate-option" data-amount="10">
+                    <div class="donate-amount">10€</div>
+                    <p>Cobre material musical básico</p>
+                </div>
+                <div class="donate-option" data-amount="25">
+                    <div class="donate-amount">25€</div>
+                    <p>Apoia um aluno por um mês</p>
+                </div>
+                <div class="donate-option" data-amount="50">
+                    <div class="donate-amount">50€</div>
+                    <p>Contribui para a manutenção de instrumentos</p>
+                </div>
+                <div class="donate-option" data-amount="100">
+                    <div class="donate-amount">100€</div>
+                    <p>Financia a aquisição de um novo instrumento</p>
+                </div>
+            </div>
+            
+            <div class="donate-form">
+                <p style="margin-bottom: 20px; text-align: center;">Clique no botão abaixo para fazer o seu donativo através do nosso sistema seguro:</p>
+                <a href="https://pinpay.pt/LlGc1tfinq" class="btn btn-primary" style="width: 100%; text-align: center; display: block;" onclick="trackDonation()">Fazer Donativo Agora</a>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; text-align: center;">Será redirecionado para a página segura de pagamento PinPay</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="impact">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Nosso Impacto</h2>
+                <p>Veja como as suas doações estão a fazer a diferença na vida das pessoas através da música.</p>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-icon"><i class="fas fa-music"></i></div>
+                    <div class="impact-number">50+</div>
+                    <p>Alunos Formados</p>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-icon"><i class="fas fa-users"></i></div>
+                    <div class="impact-number">30+</div>
+                    <p>Músicos na Banda</p>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-icon"><i class="fas fa-euro-sign"></i></div>
+                    <div class="impact-number">100%</div>
+                    <p>Donativos Revertidos</p>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-icon"><i class="fas fa-heart"></i></div>
+                    <div class="impact-number">1</div>
+                    <p>Comunidade Unida</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Associação Musical BFI</h3>
+                    <p>Banda Filarmónica de Irivo</p>
+                    <p>🎶 Pela música, criamos laços, partilhamos saberes e formamos pessoas. 🎵</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Avenida Central de Coreixas 66, 4560-171 Irivo - Penafiel</li>
+                        <li><i class="fas fa-phone"></i> +351 939 838 800</li>
+                        <li><i class="fas fa-envelope"></i> geral@bandafilarmonicairivo.pt</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#causes">A Nossa Missão</a></li>
+                        <li><a href="#donate">Donativos</a></li>
+                        <li><a href="#impact">Impacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Associação Musical BFI - Banda Filarmónica de Irivo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Selecionar opção de doação
+        document.querySelectorAll('.donate-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.donate-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Função para rastrear doações
+        function trackDonation() {
+            const selectedOption = document.querySelector('.donate-option.active');
+            let amount = 0;
+            
+            if (selectedOption) {
+                amount = selectedOption.getAttribute('data-amount');
+            }
+            
+            // Rastrear a conversão com o Pixel do Meta
+            fbq('track', 'Donate', {
+                value: amount,
+                currency: 'EUR'
+            });
+        }
+        
+        // Menu móvel
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Fechar menu móvel após clicar
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Fechar menu móvel ao redimensionar a janela
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.querySelector('.nav-links').style.display = 'flex';
+            } else {
+                document.querySelector('.nav-links').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
